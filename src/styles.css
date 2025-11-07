@@ -1,1 +1,12 @@
 /* You can add global styles to this file, and also import other style files */
+@import 'tailwindcss';
+@plugin 'daisyui' {
+  themes: lemonade --default, night;
+}
+
+@layer base {
+  @font-face {
+    font-family: 'Montserrat';
+    src: url('/public/assets/fonts/Montserrat-Bold.ttf');
+  }
+}

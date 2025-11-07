@@ -1,0 +1,23 @@
+# Dependencies
+node_modules
+
+# Build outputs
+dist
+.angular
+build
+
+# Coverage
+coverage
+*.lcov
+
+# IDE
+.idea
+.vscode/*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Misc
+*.log
+.git

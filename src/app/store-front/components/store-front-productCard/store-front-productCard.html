@@ -1,0 +1,14 @@
+<div class="card bg-base-100 shadow-sm">
+  <figure class="px-10 pt-10">
+    <img [alt]="product().title" class="rounded-xl" src="{{ product().images | productImage }}" />
+  </figure>
+  <div class="card-body items-center text-center">
+    <h2 [routerLink]="['/product', product().id]" class="card-title link link-accent">
+      {{ product().title | slice : 0 : 20 }} . . .
+    </h2>
+    <p>{{ product().description | slice : 0 : 70 }} . . .</p>
+    <div class="card-actions">
+      <a [routerLink]="['/product', product().id]" class="link link-accent">Detalles</a>
+    </div>
+  </div>
+</div>

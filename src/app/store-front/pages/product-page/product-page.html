@@ -1,0 +1,11 @@
+<div class="my-5 hero bg-base-200 min-h-[calc(100vh-6rem)] rounded-2xl">
+  <div class="hero-content flex-col lg:flex-row">
+    <app-product-carousel [images]="productResource.value()?.images ?? []" />
+    <div>
+      <h1 class="text-5xl font-bold">{{ productResource.value()?.title }}</h1>
+      <p class="py-6">
+        {{ productResource.value()?.description }}
+      </p>
+    </div>
+  </div>
+</div>
