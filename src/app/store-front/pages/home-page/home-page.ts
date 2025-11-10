@@ -1,23 +1,27 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { StoreFrontProductCard } from '../../components/store-front-productCard/store-front-productCard';
 import { ProductService } from '@/products/services/products.service';
-import { rxResource } from '@angular/core/rxjs-interop';
-import { map } from 'rxjs';
+import { rxResource, toSignal } from '@angular/core/rxjs-interop';
+import { Pagination } from '@/shared/components/pagination/pagination';
+import { PaginationService } from '@/shared/components/pagination/pagination.service';
 
 @Component({
   selector: 'app-home-page',
-  imports: [StoreFrontProductCard],
+  imports: [StoreFrontProductCard, Pagination],
   templateUrl: './home-page.html',
 })
 export class HomePage {
   productService = inject(ProductService);
+  paginationService = inject(PaginationService);
+  pageSize = signal(10);
 
   productResource = rxResource({
-    params: () => ({}),
+    params: () => ({
+      offset: this.pageSize() * (this.paginationService.currentPage() - 1),
+      limit: this.pageSize(),
+    }),
     stream: ({ params }) => {
-      return this.productService
-        .getProducts({ limit: 5, gender: 'women' })
-        .pipe(map((r) => r.products));
+      return this.productService.getProducts(params);
     },
   });
 }
