@@ -1,5 +1,17 @@
-<h1 class="text-3xl font bold font-montserrat">Todos los productos</h1>
-<h2 class="text-xl mb-5">Para todos los gustos</h2>
+<div class="flex items-start justify-between mb-5">
+  <div>
+    <h1 class="text-3xl font-bold font-montserrat">Todos los productos</h1>
+    <h2 class="text-xl">Para todos los gustos</h2>
+  </div>
+  <div class="dropdown dropdown-end">
+    <div tabindex="0" role="button" class="btn m-1">Elementos por pagina</div>
+    <ul tabindex="-1" class="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
+      <li><a (click)="pageSize.set(5)">5</a></li>
+      <li><a (click)="pageSize.set(10)">10</a></li>
+      <li><a (click)="pageSize.set(15)">15</a></li>
+    </ul>
+  </div>
+</div>
 
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-4 mt-2 gap-3">
   @for(product of productResource.value()?.products; track product.id){

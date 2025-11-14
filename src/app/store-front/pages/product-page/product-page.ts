@@ -16,7 +16,7 @@ export class ProductPage {
   productResource = rxResource({
     params: () => ({}),
     stream: () => {
-      return this.productService.getPoduct(this.uuid);
+      return this.productService.getProduct(this.uuid);
     },
   });
 }

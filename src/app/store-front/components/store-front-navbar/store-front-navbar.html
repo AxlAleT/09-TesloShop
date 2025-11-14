@@ -20,6 +20,29 @@
           </ul>
         </details>
       </li>
+      @if(authService.isAdmin()){
+      <li #ADMIN_PANEL>
+        <button routerLink="/admin">Panel de administrador</button>
+      </li>
+
+      } @if( authService.authStatus() === 'authenticated'){
+      <li>
+        <button>
+          {{ authService.user()?.fullName }}
+        </button>
+      </li>
+      <li>
+        <button class="bg-red-400" (click)="authService.logout()">Cerrar sesion</button>
+      </li>
+      } @else if (authService.authStatus() === 'not-authenticated') {
+      <li>
+        <a [routerLink]="['/auth/login']">Acceder</a>
+      </li>
+      }@else {
+      <li>
+        <a>...</a>
+      </li>
+      }
     </ul>
   </div>
 </div>

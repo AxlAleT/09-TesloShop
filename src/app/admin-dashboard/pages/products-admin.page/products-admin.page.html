@@ -1,0 +1,24 @@
+<div class="flex items-start justify-between mb-5">
+  <div>
+    <h1 class="text-3xl font-bold font-montserrat">Todos los productos</h1>
+  </div>
+  <div class="dropdown dropdown-end">
+    <div tabindex="0" role="button" class="btn m-1">Elementos por pagina</div>
+    <ul tabindex="-1" class="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
+      <li><a (click)="pageSize.set(5)">5</a></li>
+      <li><a (click)="pageSize.set(10)">10</a></li>
+      <li><a (click)="pageSize.set(15)">15</a></li>
+    </ul>
+  </div>
+
+  <div class="flex flex-1"></div>
+
+  <button class="btn btn-primary" [routerLink]="['/admin/product/new']">Nuevo Producto</button>
+</div>
+
+<app-products-table [products]="productResource.value()?.products ?? []" />
+
+<app-pagination
+  [pages]="productResource.value()?.pages ?? 0"
+  [currentPage]="this.paginationService.currentPage()"
+/>

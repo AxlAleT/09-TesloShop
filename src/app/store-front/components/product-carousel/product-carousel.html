@@ -5,6 +5,10 @@
     <div class="swiper-slide">
       <img [src]="image | productImage" />
     </div>
+    }@empty {
+    <div class="swiper-slide">
+      <img [src]="null | productImage" />
+    </div>
     }
   </div>
   <!-- If we need pagination -->

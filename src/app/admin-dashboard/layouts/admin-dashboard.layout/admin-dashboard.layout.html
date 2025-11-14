@@ -1,0 +1,109 @@
+<div class="drawer lg:drawer-open">
+  <input id="admin-drawer" type="checkbox" class="drawer-toggle" />
+  <div class="drawer-content bg-base-200">
+    <!-- Menu button for mobile/tablet -->
+    <div class="navbar bg-base-100 lg:hidden">
+      <div class="flex-none">
+        <label for="admin-drawer" class="btn btn-square btn-ghost">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+            stroke-width="1.5"
+            stroke="currentColor"
+            class="w-6 h-6"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"
+            />
+          </svg>
+        </label>
+      </div>
+      <div class="flex-1">
+        <span class="text-xl font-bold">Dash<span class="text-primary">8</span>.</span>
+      </div>
+    </div>
+
+    <!-- Main content -->
+    <div class="p-6">
+      <router-outlet />
+    </div>
+  </div>
+  <div class="drawer-side">
+    <label for="admin-drawer" aria-label="close sidebar" class="drawer-overlay"></label>
+    <aside class="menu bg-base-100 text-base-content min-h-full w-64 p-4">
+      <!-- Logo -->
+      <div class="mb-6">
+        <h1 class="text-2xl font-bold">Dash<span class="text-primary">8</span>.</h1>
+        <p class="text-sm text-base-content/60">Manage your actions and activities</p>
+      </div>
+
+      <!-- Profile -->
+      <div class="mb-8 px-2">
+        <p class="text-sm text-base-content/60 mb-2">Welcome back,</p>
+        <div class="flex items-center gap-3">
+          <div class="avatar">
+            <div class="w-10 rounded-full">
+              <img
+                src="https://images.unsplash.com/photo-1542909168-82c3e7fdca5c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=128&q=80"
+                alt="User avatar"
+              />
+            </div>
+          </div>
+          <span class="font-semibold">
+            {{ authService.user()?.fullName ?? 'Desconocido' }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <ul class="flex-1 space-y-2">
+        <li>
+          <a routerLink="/admin/products" routerLinkActive="active" class="flex items-center gap-3">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="currentColor"
+              class="w-6 h-6"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"
+              />
+            </svg>
+            <span class="font-semibold">Productos</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="flex items-center gap-3">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke-width="1.5"
+              stroke="currentColor"
+              class="w-6 h-6"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125"
+              />
+            </svg>
+            <span class="font-semibold">Inicio</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="divider"></div>
+
+      <!-- Logout button -->
+      <button class="btn btn-outline btn-primary w-full" (click)="onLogout()">Cerrar sesion</button>
+    </aside>
+  </div>
+</div>

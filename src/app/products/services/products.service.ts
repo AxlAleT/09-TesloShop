@@ -1,8 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { Product, ProductResponse } from '../interfaces/product.interface';
+import { Gender, Product, ProductResponse } from '../interfaces/product.interface';
 import { Observable, of, tap } from 'rxjs';
 import { environment } from 'src/environments/environment';
+import { User } from '@/auth/interfaces/user.interface';
 
 const baseUrl = environment.baseURL;
 interface Options {
@@ -10,6 +11,20 @@ interface Options {
   offset?: number;
   gender?: string;
 }
+
+const emptyProduct: Product = {
+  id: 'new',
+  title: '',
+  price: 0,
+  description: '',
+  slug: '',
+  stock: 0,
+  sizes: [],
+  gender: Gender.Unisex,
+  tags: [],
+  images: [],
+  user: {} as User,
+};
 
 @Injectable({ providedIn: 'root' })
 export class ProductService {
@@ -22,7 +37,6 @@ export class ProductService {
 
     const key = `${limit}-${offset}-${gender}`;
     if (this.productsCache.has(key)) {
-      console.log('cache');
       return of(this.productsCache.get(key)!);
     }
 
@@ -34,21 +48,45 @@ export class ProductService {
           gender: gender,
         },
       })
-      .pipe(
-        tap((resp) => this.productsCache.set(key, resp)),
-        tap(() => console.log('servidor'))
-      );
+      .pipe(tap((resp) => this.productsCache.set(key, resp)));
   }
 
-  getPoduct(uuid: string): Observable<Product> {
+  getProduct(uuid: string): Observable<Product> {
+    if (uuid === 'new') {
+      return of(emptyProduct);
+    }
+
     if (this.productCache.has(uuid)) {
-      console.log('cache');
       return of(this.productCache.get(uuid)!);
     }
 
-    return this.http.get<Product>(`${baseUrl}/products/${uuid}`).pipe(
-      tap((product) => this.productCache.set(uuid, product)),
-      tap(() => console.log('server'))
-    );
+    return this.http
+      .get<Product>(`${baseUrl}/products/${uuid}`)
+      .pipe(tap((product) => this.productCache.set(uuid, product)));
+  }
+
+  updateProduct(id: string, productLike: Partial<Product>): Observable<Product> {
+    return this.http
+      .patch<Product>(`${baseUrl}/products/${id}`, productLike)
+      .pipe(tap((product) => this.updateProductCache(product)));
+  }
+
+  updateProductCache(product: Product) {
+    const productId = product.id;
+
+    this.productCache.set(productId, product);
+
+    this.productsCache.forEach((productResponse) => {
+      productResponse.products = productResponse.products.map((currentProduct) => {
+        console.log('Cache actualizado');
+        return currentProduct.id === productId ? product : currentProduct;
+      });
+    });
+  }
+
+  createProduct(productLike: Partial<Product>): Observable<Product> {
+    return this.http
+      .post<Product>(`${baseUrl}/products`, productLike)
+      .pipe(tap((product) => this.updateProductCache(product)));
   }
 }

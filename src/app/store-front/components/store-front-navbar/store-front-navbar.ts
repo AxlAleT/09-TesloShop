@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { AuthService } from '@/auth/services/auth.service';
+import { Component, inject, computed } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
@@ -6,4 +7,6 @@ import { RouterLink } from '@angular/router';
   imports: [RouterLink],
   templateUrl: './store-front-navbar.html',
 })
-export class StoreFrontNavbar {}
+export class StoreFrontNavbar {
+  authService = inject(AuthService);
+}
