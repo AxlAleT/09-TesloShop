@@ -1,5 +1,5 @@
 import { Product } from '@/products/interfaces/product.interface';
-import { Component, inject, input, signal } from '@angular/core';
+import { Component, computed, inject, input, signal } from '@angular/core';
 import { ProductCarousel } from '@/store-front/components/product-carousel/product-carousel';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { FormUtils } from '@/shared/utils/formUtils';
@@ -20,6 +20,12 @@ export class ProductDetails {
   productService = inject(ProductService);
   router = inject(Router);
   wasSaved = signal(false);
+  imageUrls = signal<string[]>([]);
+  selectedFiles = signal<FileList | null>(null); // changed: store FileList directly
+
+  bothImagesURLS = computed(() => {
+    return [...this.product().images, ...this.imageUrls()];
+  });
 
   productForm = this.fb.group({
     title: ['', Validators.required],
@@ -59,12 +65,15 @@ export class ProductDetails {
           .map((tag) => tag.trim()) ?? [],
     };
 
+    const filesList = this.selectedFiles() ?? new DataTransfer().files;
     if (this.product().id === 'new') {
-      this.productService.createProduct(productLike).subscribe((product) => {
+      this.productService.createProduct(productLike, filesList).subscribe((product) => {
         this.router.navigate(['/admin/product', product.id]);
       });
     } else {
-      await firstValueFrom(this.productService.updateProduct(this.product().id, productLike));
+      await firstValueFrom(
+        this.productService.updateProduct(this.product().id, productLike, filesList)
+      );
     }
 
     this.wasSaved.set(true);
@@ -83,5 +92,11 @@ export class ProductDetails {
     }
 
     this.productForm.patchValue({ sizes: currentSizes });
+  }
+
+  onFilesChanged($event: Event) {
+    const files = ($event.target as HTMLInputElement).files;
+    this.selectedFiles.set(files); // store FileList
+    this.imageUrls.set(Array.from(files ?? []).map((f) => URL.createObjectURL(f))); // previews
   }
 }

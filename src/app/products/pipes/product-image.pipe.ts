@@ -18,6 +18,10 @@ export class ProductImagePipe implements PipeTransform {
 
     if (!image) return DEFAULT_IMAGE;
 
+    if (image.slice(0, 5) === 'blob:') {
+      return image;
+    }
+
     return `${base_Url}/files/product/${image}`;
   }
 }

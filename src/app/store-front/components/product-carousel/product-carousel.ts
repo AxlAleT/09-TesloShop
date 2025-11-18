@@ -1,4 +1,12 @@
-import { AfterViewInit, Component, ElementRef, input, viewChild, OnDestroy } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  input,
+  viewChild,
+  OnDestroy,
+  effect,
+} from '@angular/core';
 import Swiper from 'swiper';
 import 'swiper/css';
 import 'swiper/css/navigation';
@@ -33,6 +41,14 @@ export class ProductCarousel implements AfterViewInit, OnDestroy {
   swiperDiv = viewChild.required<ElementRef>('swiperDiv');
   private instance?: Swiper;
 
+  private updateEffect = effect(() => {
+    this.images(); // track signal
+    if (!this.instance) return;
+    queueMicrotask(() => {
+      this.instance?.update();
+    });
+  });
+
   ngAfterViewInit(): void {
     if (this.instance) return; // guard
     const element = this.swiperDiv().nativeElement;
@@ -43,6 +59,8 @@ export class ProductCarousel implements AfterViewInit, OnDestroy {
       direction: 'horizontal',
       loop: true,
       slidesPerView: 1,
+      observer: true,
+      observeParents: true,
       pagination: { el: '.swiper-pagination', clickable: true },
       navigation: { nextEl: '.swiper-button-next', prevEl: '.swiper-button-prev' },
     });

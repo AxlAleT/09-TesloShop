@@ -141,12 +141,20 @@
       </button>
     </div>
 
-    <app-product-carousel [images]="product().images" />
+    <app-product-carousel [images]="bothImagesURLS()" />
 
-    <input type="file" class="file-input file-input-bordered w-full mt-4" />
+    <input
+      type="file"
+      multiple
+      accept="images/*"
+      class="file-input file-input-bordered w-full mt-4"
+      (change)="onFilesChanged($event)"
+    />
   </div>
 </form>
 
+@if(wasSaved()) {
 <div class="alert alert-success fixed bottom-4 right-4 w-80 animate-fadeIn">
   <span>Datos actualizados correctamente</span>
 </div>
+}
